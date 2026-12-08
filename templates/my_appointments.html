@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Менің қабылдауларым | MedClinic{% endblock %}
+{% block content %}
+<div class="heading">
+    <h1>Менің қабылдауларым</h1>
+    <a class="button" href="{{ url_for('doctors') }}">Дәрігер таңдау</a>
+</div>
+{% if rows %}
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Күні</th><th>Уақыты</th><th>Дәрігер</th><th>Мамандығы</th><th>Кабинет</th><th>Мәртебесі</th></tr></thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.appointment_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ row.appointment_time|clock }}</td>
+                <td>{{ row.doctor_name }}</td>
+                <td>{{ row.specialty }}</td>
+                <td>{{ row.room }}</td>
+                <td>{{ 'Мерзімі өтті' if row.status == 'Жазылды' and row.appointment_date < today else row.status }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p>Қабылдауға әлі жазылмадыңыз.</p>
+{% endif %}
+{% endblock %}

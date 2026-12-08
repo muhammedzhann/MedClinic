@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Операциялар журналы | MedClinic{% endblock %}
+{% block content %}
+<h1>Операциялар журналы</h1>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>№</th><th>Жазба ID</th><th>Пациент ID</th><th>Пациенттің аты-жөні</th><th>Операция түрі</th><th>Операция күні</th></tr></thead>
+    <tbody>
+        {% for row in rows %}
+            <tr><td>{{ loop.index }}</td><td>{{ row.id }}</td><td>{{ row.patient_id }}</td><td>{{ row.patient_name }}</td>
+                <td>{{ row.action }}</td><td>{{ row.action_date.strftime('%Y-%m-%d %H:%M:%S') }}</td></tr>
+        {% else %}
+            <tr><td colspan="6">Журналда жазба жоқ.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

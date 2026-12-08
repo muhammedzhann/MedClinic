@@ -1,0 +1,32 @@
+{% set doctor = form_dialog.doctor %}
+{% set day = form_dialog.day %}
+{% set slots = form_dialog.slots %}
+{% set form = form_dialog.form %}
+{% set demo_time = form_dialog.demo_time %}
+<p><strong>{{ doctor.full_name }}</strong> · {{ doctor.specialty }} · {{ doctor.room }}-кабинет</p>
+<p>Талон тек бүгінге жарамды. <time datetime="{{ day }}">{{ day.strftime('%d.%m.%Y') }}</time></p>
+{% if demo_time %}
+    <p class="notice">Сынақ режимі. Бос уақыттар сағат {{ demo_time.strftime('%H:%M') }} бойынша есептеледі.</p>
+{% endif %}
+{% if slots %}
+    <form method="post" class="entry-form">
+        <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+        <input type="hidden" name="day" value="{{ day }}">
+        <label>{{ day.strftime('%d.%m.%Y') }} күнгі бос уақыт
+            <select name="time" required autofocus>
+                <option value="">Уақытты таңдаңыз</option>
+                {% for slot in slots %}
+                    <option{% if form.time == slot %} selected{% endif %}>{{ slot }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Қабылдау себебі <textarea name="reason" maxlength="255" rows="3">{{ form.reason|default('') }}</textarea></label>
+        <div class="actions">
+            <button type="submit">Жазылу</button>
+            <a class="button secondary" href="{{ form_dialog.back_url }}" data-booking-close>Жабу</a>
+        </div>
+    </form>
+{% else %}
+    <p>Бүгінге бос уақыт қалмады.</p>
+    <a class="button secondary" href="{{ form_dialog.back_url }}" data-booking-close autofocus>Жабу</a>
+{% endif %}

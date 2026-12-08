@@ -1,0 +1,31 @@
+<section class="landing-section" id="featured-doctors" aria-labelledby="featured-title">
+    <section class="clinic-intro clinic-intro-compact" aria-labelledby="featured-title">
+        <div>
+            <{{ section_heading }} id="featured-title">Тәжірибелі дәрігерлер</{{ section_heading }}>
+            <p>Бұл тізімде еңбек өтілі ең жоғары дәрігерлер көрсетілген.</p>
+            <a class="button secondary" href="{{ url_for('doctors') }}">Барлық дәрігерлер</a>
+        </div>
+    </section>
+    {% if rows %}
+        <div class="clinic-grid clinic-doctor-grid">
+            {% for doctor in rows %}
+                <article class="clinic-card clinic-doctor">
+                    <p class="doctor-specialty">{{ doctor.specialty }}</p>
+                    <h3>{{ doctor.full_name }}</h3>
+                    <dl>
+                        <div><dt>Еңбек өтілі</dt><dd>{{ doctor.experience }} жыл</dd></div>
+                        <div><dt>Кабинет</dt><dd>{{ doctor.room }}</dd></div>
+                        {% if doctor.education %}
+                            <div class="doctor-education"><dt>Білімі</dt><dd>{{ doctor.education }}</dd></div>
+                        {% endif %}
+                    </dl>
+                {% if request.endpoint == 'featured_doctors' %}
+                    <a class="button" href="{{ url_for('self_booking', row_id=doctor.id) if session.role == 'patient' else url_for('doctors', q=doctor.full_name) }}">{{ 'Қабылдауға жазылу' if session.role == 'patient' else 'Дәрігерді көру' }}</a>
+                {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Еңбек өтілі көрсетілген дәрігерлер әзірге жоқ.</p>
+    {% endif %}
+</section>

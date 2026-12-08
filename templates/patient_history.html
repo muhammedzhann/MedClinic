@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Қабылдау тарихы | MedClinic{% endblock %}
+{% block content %}
+<div class="heading">
+    <h1>Қабылдау тарихы</h1>
+    <a class="button secondary" href="{{ url_for('patients') }}">Пациенттерге оралу</a>
+</div>
+<table class="summary">
+    <tbody>
+        <tr><th scope="row">Пациент ID</th><td>{{ patient.id }}</td></tr>
+        <tr><th scope="row">Аты-жөні</th><td>{{ patient.full_name }}</td></tr>
+        <tr><th scope="row">ЖСН</th><td>{{ patient.iin }}</td></tr>
+        <tr><th scope="row">Туған күні</th><td>{{ patient.birth_date }}</td></tr>
+        <tr><th scope="row">Жынысы</th><td>{{ patient.gender }}</td></tr>
+        <tr><th scope="row">Телефон</th><td>{{ patient.phone|phone_display }}</td></tr>
+        <tr><th scope="row">Мекенжай</th><td>{{ patient.address or '—' }}</td></tr>
+    </tbody>
+</table>
+<h2>Бұрынғы қабылдаулар</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Күні</th><th>Уақыты</th><th>Дәрігер</th><th>Мамандығы</th><th>Кабинет</th><th>Себебі</th><th>Мәртебесі</th></tr></thead>
+    <tbody>
+        {% for row in rows %}
+            <tr><td class="nowrap">{{ row.appointment_date }}</td><td>{{ row.appointment_time|clock }}</td><td>{{ row.doctor_name }}</td>
+                <td>{{ row.specialty }}</td><td>{{ row.room }}</td><td>{{ row.reason or '—' }}</td><td>{{ row.status }}</td></tr>
+        {% else %}
+            <tr><td colspan="7">Бұрынғы қабылдау жазбалары жоқ.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

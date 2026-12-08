@@ -1,0 +1,34 @@
+{% set form = form_dialog.form %}
+{% if not form_dialog.patients or not form_dialog.doctors %}
+<p class="notice">Қабылдау жазу үшін кемінде бір пациент пен бір дәрігер тіркелуі керек.</p>
+<a class="button secondary" href="{{ form_dialog.back_url }}">Артқа</a>
+{% else %}
+<form method="post" class="entry-form">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <label>Пациент
+        <select name="patient_id" required>
+            <option value="">Пациентті таңдаңыз</option>
+            {% for patient in form_dialog.patients %}
+                <option value="{{ patient.id }}"{% if form.patient_id == patient.id|string %} selected{% endif %}>{{ patient.full_name }} · {{ patient.iin }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Дәрігер
+        <select name="doctor_id" required>
+            <option value="">Дәрігерді таңдаңыз</option>
+            {% for doctor in form_dialog.doctors %}
+                <option value="{{ doctor.id }}"{% if form.doctor_id == doctor.id|string %} selected{% endif %}>{{ doctor.full_name }} · {{ doctor.specialty }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Қабылдау күні <input type="date" name="day" min="{{ form_dialog.today }}" value="{{ form.day|default('') }}" required></label>
+    <label>Қабылдау уақыты
+        <select name="time" required>
+            <option value="">Уақытты таңдаңыз</option>
+            {% for slot in form_dialog.slots %}<option{% if form.time == slot %} selected{% endif %}>{{ slot }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>Қабылдау себебі <textarea name="reason" maxlength="255" rows="3">{{ form.reason|default('') }}</textarea></label>
+    <div class="actions"><button type="submit">Сақтау</button><a class="button secondary" href="{{ form_dialog.back_url }}">Артқа</a></div>
+</form>
+{% endif %}

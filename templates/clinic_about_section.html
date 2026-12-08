@@ -1,0 +1,22 @@
+<section class="landing-section" id="about" aria-labelledby="about-title">
+    <section class="clinic-intro" aria-labelledby="about-title">
+        <div>
+            <{{ section_heading }} id="about-title">Біз туралы</{{ section_heading }}>
+            <p>MedClinic — әртүрлі мамандықтағы дәрігерлер қабылдайтын емхана. Онлайн жүйеде дәрігердің мамандығын, кабинет нөмірін және бүгінгі бос уақытын көре аласыз.</p>
+            <a class="button" href="{{ url_for('doctors') }}">Дәрігер таңдау</a>
+        </div>
+        <div class="clinic-specialties">
+            <h3>Жазылу уақыттары</h3>
+            <p class="clinic-hours">{{ first_slot }}–{{ last_slot }}</p>
+            <p>Қабылдауға жазылу уақыттары 30 минут аралықпен беріледі. Онлайн талон тек алынған күнге жарамды.</p>
+        </div>
+    </section>
+    <section class="clinic-booking" aria-labelledby="booking-heading">
+        <h3 id="booking-heading">Қабылдауға қалай жазыламын?</h3>
+        <ol>
+            <li>Тізімнен дәрігерді таңдаңыз.</li>
+            <li>Бүгінгі бос уақытты белгілеп, жазылуды растаңыз.</li>
+            <li>Қабылдау сағаты мен кабинет нөмірін <a href="{{ url_for('my_appointments') }}">«Менің қабылдауларым»</a> бетінен қараңыз.</li>
+        </ol>
+    </section>
+</section>

@@ -1,0 +1,53 @@
+{% macro patient_fields(patient, genders, today, back_url, csrf_token, field_errors, registration=false, profile_edit=false) %}
+<form method="post" class="entry-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Аты-жөні
+        <input name="full_name" value="{{ patient.full_name|default('') }}" autocomplete="name" pattern="\p{L}[\p{L}\p{M}]*( \p{L}[\p{L}\p{M}]*)*" title="Тек әріптер мен сөз арасындағы бос орын" placeholder="Аян Төлегенов" maxlength="100" required
+               {% if field_errors.full_name %}aria-invalid="true" aria-describedby="full_name-error"{% endif %}>
+        {% if field_errors.full_name %}<span class="field-error" id="full_name-error">{{ field_errors.full_name }}</span>{% endif %}
+    </label>
+    {% if not profile_edit %}<label>ЖСН
+        <input name="iin" value="{{ patient.iin|default('') }}" inputmode="numeric" pattern="[0-9]{12}" placeholder="12 цифр" maxlength="12" required
+               {% if field_errors.iin %}aria-invalid="true" aria-describedby="iin-error"{% endif %}>
+        {% if field_errors.iin %}<span class="field-error" id="iin-error">{{ field_errors.iin }}</span>{% endif %}
+    </label>{% endif %}
+    <label>Туған күні
+        <input type="date" name="birth_date" value="{{ patient.birth_date|default('') }}" min="1000-01-01" max="{{ today }}" required
+               {% if field_errors.birth_date %}aria-invalid="true" aria-describedby="birth-date-error"{% endif %}>
+        {% if field_errors.birth_date %}<span class="field-error" id="birth-date-error">{{ field_errors.birth_date }}</span>{% endif %}
+    </label>
+    <label>Жынысы
+        <select name="gender" required {% if field_errors.gender %}aria-invalid="true" aria-describedby="gender-error"{% endif %}>
+            <option value="">Таңдаңыз</option>
+            {% for gender in genders %}<option{% if patient.gender == gender %} selected{% endif %}>{{ gender }}</option>{% endfor %}
+        </select>
+        {% if field_errors.gender %}<span class="field-error" id="gender-error">{{ field_errors.gender }}</span>{% endif %}
+    </label>
+    <label>Телефон
+        <input type="tel" name="phone" value="{{ patient.phone or '+7' }}" autocomplete="tel" inputmode="numeric" data-phone-mask pattern="\+7 [0-9]{3} [0-9]{3} [0-9]{4}" title="+7 778 078 4151" required
+               {% if field_errors.phone %}aria-invalid="true" aria-describedby="phone-error"{% endif %}>
+        {% if field_errors.phone %}<span class="field-error" id="phone-error">{{ field_errors.phone }}</span>{% endif %}
+    </label>
+    {% if registration or profile_edit %}
+        <label>Email
+            <input type="email" name="email" value="{{ patient.email|default('') }}" maxlength="254" autocomplete="email" required
+                   {% if field_errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+            {% if field_errors.email %}<span class="field-error" id="email-error">{{ field_errors.email }}</span>{% endif %}
+        </label>
+    {% endif %}
+    {% if registration %}
+        <label>Құпиясөз
+            <input type="password" name="password" minlength="6" maxlength="255" autocomplete="new-password" required
+                   {% if field_errors.password %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
+            {% if field_errors.password %}<span class="field-error" id="password-error">{{ field_errors.password }}</span>{% endif %}
+        </label>
+    {% else %}
+        <label>Мекенжай
+            <input id="address" name="address" value="{{ patient.address or '' }}" maxlength="200" autocomplete="street-address"
+                   {% if field_errors.address %}aria-invalid="true" aria-describedby="address-error"{% endif %}>
+            {% if field_errors.address %}<span class="field-error" id="address-error">{{ field_errors.address }}</span>{% endif %}
+        </label>
+    {% endif %}
+    <div class="actions"><button type="submit">{{ 'Тіркелу' if registration else 'Сақтау' }}</button><a class="button secondary" href="{{ back_url }}">{{ 'Кіру' if registration else 'Артқа' }}</a></div>
+</form>
+{% endmacro %}

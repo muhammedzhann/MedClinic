@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Басты бет | MedClinic{% endblock %}
+{% block content %}
+<div class="heading home-heading">
+    <h1>Басты бет</h1>
+    <a class="button add" href="{{ url_for('appointment_form', source='home') }}">Қабылдауға жазу</a>
+</div>
+
+<dl class="home-summary" aria-label="Жалпы көрсеткіштер">
+    <div><dt>Пациенттер</dt><dd>{{ counts.patients }}</dd></div>
+    <div><dt>Дәрігерлер</dt><dd>{{ counts.doctors }}</dd></div>
+    <div><dt>Бүгінгі қабылдаулар</dt><dd>{{ counts.today }}</dd></div>
+    <div><dt>Барлық қабылдаулар</dt><dd>{{ counts.appointments }}</dd></div>
+</dl>
+
+<section class="home-schedule" aria-labelledby="today-heading">
+    <div class="heading home-schedule-heading">
+        <div>
+            <h2 id="today-heading">Бүгінгі қабылдаулар</h2>
+            <time datetime="{{ today.isoformat() }}">{{ today.strftime('%d.%m.%Y') }}</time>
+        </div>
+        <a class="button secondary" href="{{ url_for('appointments') }}">Барлық қабылдаулар</a>
+    </div>
+    <div class="table-wrap">
+        <table aria-labelledby="today-heading">
+            <thead><tr><th scope="col">Уақыты</th><th scope="col">Пациент</th><th scope="col">Дәрігер</th><th scope="col">Кабинет</th><th scope="col">Мәртебесі</th></tr></thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td class="schedule-time">{{ row.appointment_time|clock }}</td>
+                        <td>{{ row.patient_name }}</td>
+                        <td>{{ row.doctor_name }}</td>
+                        <td>{{ row.room }}</td>
+                        <td>{{ row.status }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td class="schedule-empty" colspan="5">Бүгін қабылдау жазбасы жоқ.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block dialog_form %}{% include 'appointment_form.html' %}{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from 'patient_fields.html' import patient_fields %}
+{% block title %}Тіркелу | MedClinic{% endblock %}
+{% block content %}
+<h1>Пациент ретінде тіркелу</h1>
+{{ patient_fields(patient, genders, today, url_for('login'), session.csrf_token, field_errors, registration=true) }}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% from 'base.html' import action_icon %}
+{% block title %}Дәрігерлер | MedClinic{% endblock %}
+{% block content %}
+<div class="heading">
+    <h1>Дәрігерлер</h1>
+    {% if session.role == 'admin' %}
+        <a class="button add" href="{{ url_for('doctor_form', q=term or none) }}">Дәрігер қосу</a>
+    {% endif %}
+</div>
+<form method="get" class="filters">
+    <label>Іздеу <input type="search" name="q" maxlength="100" value="{{ term }}" placeholder="Аты-жөні немесе мамандығы"></label>
+    <button type="submit">Іздеу</button>
+    {% if term %}<a class="button secondary" href="{{ url_for('doctors') }}">Тазарту</a>{% endif %}
+</form>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>ID</th><th>Аты-жөні</th><th>Мамандығы</th><th>Кабинет</th><th>Телефон</th><th>Еңбек өтілі (жыл)</th><th>Әрекеттер</th></tr></thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.full_name }}</td>
+                <td>{{ row.specialty }}</td>
+                <td>{{ row.room }}</td>
+                <td>{{ row.phone|phone_display if row.phone else '—' }}</td>
+                <td>{{ row.experience if row.experience is not none else '—' }}</td>
+                <td>
+                    <div class="actions row-actions">
+                        {% if session.role == 'patient' %}
+                            <a class="button" href="{{ url_for('self_booking', row_id=row.id, q=term or none) }}">Қабылдауға жазылу</a>
+                        {% else %}
+                            <a class="button icon-button" href="{{ url_for('doctor_form', row_id=row.id, q=term or none) }}" aria-label="Өңдеу" title="Өңдеу">{{ action_icon('edit') }}</a>
+                            {% if row.appointment_count %}
+                                <span>Қабылдауы бар</span>
+                            {% else %}
+                                <a class="button danger icon-button" href="{{ url_for('delete_record', kind='doctors', row_id=row.id, q=term or none) }}" aria-label="Жою" title="Жою">{{ action_icon('delete') }}</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Дәрігер табылмады.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
+
+{% block dialog_form %}
+    {% if form_dialog.booking %}{% include 'self_booking.html' %}
+    {% else %}{% include 'doctor_form.html' %}{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}MedClinic | Басты бет{% endblock %}
+{% block content %}
+<section class="clinic-intro" aria-labelledby="clinic-title">
+    <div>
+        <h1 id="clinic-title">MedClinic емханасына қош келдіңіз</h1>
+        <p>MedClinic-те терапевт, педиатр, кардиолог және басқа мамандар қабылдайды. Дәрігерді таңдап, бүгінгі бос уақытқа онлайн жазылыңыз.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('doctors') }}">Дәрігер таңдау</a>
+            <a class="button secondary" href="{{ url_for('my_appointments') }}">Менің қабылдауларым</a>
+        </div>
+    </div>
+    <div class="clinic-specialties">
+        <h2>Мамандықтар</h2>
+        <ul aria-label="Дәрігер мамандықтары">
+            {% for specialty in specialties %}
+                <li><a href="{{ url_for('doctors', q=specialty) }}">{{ specialty }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% set section_heading = 'h2' %}
+{% include 'clinic_about_section.html' %}
+{% include 'featured_doctors_section.html' %}
+{% endblock %}
+{% block dialog_form %}{% include 'self_booking.html' %}{% endblock %}

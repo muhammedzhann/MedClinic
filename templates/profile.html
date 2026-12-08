@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% from 'patient_fields.html' import patient_fields %}
+{% block title %}Менің профилім | MedClinic{% endblock %}
+{% block content %}
+{% if editing %}
+<h1>Профильді өңдеу</h1>
+{{ patient_fields(patient, genders, today, url_for('profile'), session.csrf_token, field_errors, profile_edit=true) }}
+{% else %}
+<div class="heading">
+    <h1>Менің профилім</h1>
+    <a class="button" href="{{ url_for('profile_edit') }}">Өңдеу</a>
+</div>
+<table class="summary">
+    <tbody>
+        <tr><th scope="row">Аты-жөні</th><td>{{ patient.full_name }}</td></tr>
+        <tr><th scope="row">Email</th><td>{{ patient.email }}</td></tr>
+        <tr><th scope="row">Телефон</th><td>{{ patient.phone|phone_display }}</td></tr>
+        <tr><th scope="row">Туған күні</th><td>{{ patient.birth_date.strftime('%d.%m.%Y') }}</td></tr>
+        <tr><th scope="row">Жынысы</th><td>{{ patient.gender }}</td></tr>
+        <tr>
+            <th scope="row">Мекенжай</th>
+            <td>
+                {% if patient.address %}{{ patient.address }}
+                {% else %}<a href="{{ url_for('profile_edit', _anchor='address') }}">Мекенжай қосу</a>
+                {% endif %}
+            </td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

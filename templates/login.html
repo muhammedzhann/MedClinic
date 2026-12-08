@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Кіру | MedClinic{% endblock %}
+{% block content %}
+<h1>Жүйеге кіру</h1>
+<form method="post" class="entry-form">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <label>Email <input name="email" type="email" value="{{ email }}" maxlength="254" autocomplete="username" required></label>
+    <label>Құпиясөз <input name="password" type="password" minlength="6" maxlength="255" autocomplete="current-password" required></label>
+    <div><button type="submit">Кіру</button></div>
+</form>
+<p>Аккаунтыңыз жоқ па? <a href="{{ url_for('register') }}">Тіркелу</a></p>
+{% endblock %}

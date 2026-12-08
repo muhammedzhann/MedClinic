@@ -1,0 +1,2 @@
+{% from 'patient_fields.html' import patient_fields %}
+{{ patient_fields(form_dialog.patient, form_dialog.genders, form_dialog.today, form_dialog.back_url, session.csrf_token, form_dialog.field_errors) }}
